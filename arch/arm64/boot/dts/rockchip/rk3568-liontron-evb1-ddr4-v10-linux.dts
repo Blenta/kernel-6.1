@@ -240,6 +240,7 @@
 
 &wireless_wlan {
 	/delete-property/ WIFI,poweren_gpio;
+	wifi_chip_type = "aic8800";
 	pinctrl-names = "default";
 	pinctrl-0 = <&wifi_host_wake_irq>;
 	WIFI,host_wake_irq = <&gpio2 RK_PB2 GPIO_ACTIVE_HIGH>;
