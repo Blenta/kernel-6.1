@@ -233,6 +233,8 @@
 
 /* SD Card (3.3V high-speed) */
 &sdmmc0 {
+	/delete-property/ broken-cd;
+	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
 	/delete-property/ sd-uhs-sdr104;
 	max-frequency = <50000000>;
 	pinctrl-names = "default";
