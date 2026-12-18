@@ -9,6 +9,12 @@
 #include <dt-bindings/display/rockchip_vop.h>
 
 / {
+
+	aliases {
+		ethernet0 = &gmac1;
+		ethernet1 = &gmac0;
+	};
+
 	reserved-memory {
 		#address-cells = <2>;
 		#size-cells = <2>;
