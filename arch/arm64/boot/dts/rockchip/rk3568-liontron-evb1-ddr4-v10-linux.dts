@@ -34,6 +34,46 @@
 		enable-active-high;
 		gpio = <&gpio3 RK_PC1 GPIO_ACTIVE_HIGH>;
 	};
+
+	gpu_opp_table_panfrost: gpu-opp-table-panfrost {
+		compatible = "operating-points-v2";
+
+		opp-200000000 {
+			opp-hz = /bits/ 64 <200000000>;
+			opp-microvolt = <850000>;
+		};
+		opp-300000000 {
+			opp-hz = /bits/ 64 <300000000>;
+			opp-microvolt = <850000>;
+		};
+		opp-400000000 {
+			opp-hz = /bits/ 64 <400000000>;
+			opp-microvolt = <850000>;
+		};
+		opp-600000000 {
+			opp-hz = /bits/ 64 <600000000>;
+			opp-microvolt = <900000>;
+		};
+		opp-700000000 {
+			opp-hz = /bits/ 64 <700000000>;
+			opp-microvolt = <950000>;
+		};
+		opp-800000000 {
+			opp-hz = /bits/ 64 <800000000>;
+			opp-microvolt = <1000000>;
+		};
+	};
+
+};
+
+&gpu {
+	compatible = "rockchip,rk3568-mali", "arm,mali-bifrost";
+	interrupt-names = "gpu", "mmu", "job";
+	clocks = <&scmi_clk 1>, <&cru CLK_GPU>;
+	clock-names = "core", "bus";
+	operating-points-v2 = <&gpu_opp_table_panfrost>;
+	mali-supply = <&vdd_gpu>;
+	status = "okay";
 };
 
 &pmu_io_domains {
@@ -239,8 +279,8 @@
 
 /* SD Card (3.3V high-speed) */
 &sdmmc0 {
-	/delete-property/ broken-cd;
-	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
+	/delete-property/ cd-gpios;
+	non-removable;
 	/delete-property/ sd-uhs-sdr104;
 	max-frequency = <50000000>;
 	pinctrl-names = "default";
